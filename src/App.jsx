@@ -1,35 +1,55 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import 'bootstrap/dist/css/bootstrap.min.css';
+import Aside from "./components/Aside";
+import Topbar from "./components/Topbar";
+import MobileTopbar from "./components/MobileTopbar";
+import PlaylistSection from "./components/PlaylistSection";
+import DeezerSection from "./components/DeezerSection";
+import Footer from "./components/Footer";
+import MiniPlayer from "./components/MiniPlayer";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="d-flex bg-black text-white" style={{ height: "100vh" }}>
 
-export default App
+      {/* ASIDE SOLO DESKTOP */}
+      <div className="d-none d-md-flex">
+        <Aside />
+      </div>
+
+      {/* COLONNA PRINCIPALE */}
+      <div className="d-flex flex-column flex-grow-1">
+
+        {/* TOPBAR DESKTOP (fissa in alto) */}
+        <div className="d-none d-md-block">
+          <Topbar />
+        </div>
+
+        {/* TOPBAR MOBILE */}
+        <div className="d-md-none">
+          <MobileTopbar />
+        </div>
+
+        {/* CONTENUTO SCORRIBILE */}
+        <main
+          className="flex-grow-1 overflow-auto p-3"
+          style={{
+            paddingTop: "70px",     // spazio per topbar desktop
+            paddingBottom: "90px",  // spazio per mini player mobile
+          }}
+        >
+          <PlaylistSection />
+          <DeezerSection />
+        </main>
+
+        {/* FOOTER */}
+        <Footer />
+
+        {/* MINI PLAYER SOLO MOBILE */}
+        <div className="d-md-none">
+          <MiniPlayer />
+        </div>
+
+      </div>
+    </div>
+  );
+}
