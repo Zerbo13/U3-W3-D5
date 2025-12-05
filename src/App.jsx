@@ -9,6 +9,7 @@ import ExploreSection from "./components/ExploreSection";
 import RadioSection from "./components/RadioSection";
 import Footer from "./components/Footer";
 import MiniPlayer from "./components/MiniPlayer";
+import './app.css';
 
 export default function App() {
   return (

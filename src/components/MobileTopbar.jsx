@@ -15,7 +15,7 @@ export default function MobileTopbar() {
         </button>
 
         {/* LOGO */}
-        <img src="../public/assets/logos/music.svg" alt="logo" />
+        <img src="/assets/logos/music.svg" alt="logo" />
 
         {/* LINK ACCEDI */}
         <button className="btn text-danger fw-semibold">Accedi</button>

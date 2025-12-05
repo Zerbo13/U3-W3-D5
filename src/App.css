@@ -1,0 +1,4 @@
+/* invert e brightness per TUTTE le immagini dentro /public/assets/logos */
+img[src^="/assets/logos/"] {
+  filter: invert(1) brightness(100);
+}
