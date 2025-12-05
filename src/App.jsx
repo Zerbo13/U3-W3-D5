@@ -1,55 +1,61 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
+
 import Aside from "./components/Aside";
 import Topbar from "./components/Topbar";
 import MobileTopbar from "./components/MobileTopbar";
 import PlaylistSection from "./components/PlaylistSection";
 import DeezerSection from "./components/DeezerSection";
+import ExploreSection from "./components/ExploreSection";
+import RadioSection from "./components/RadioSection";
 import Footer from "./components/Footer";
 import MiniPlayer from "./components/MiniPlayer";
 
 export default function App() {
   return (
-    <div className="d-flex bg-black text-white" style={{ height: "100vh" }}>
+    <div className="container-fluid bg-black text-white p-0">
 
-      {/* ASIDE SOLO DESKTOP */}
-      <div className="d-none d-md-flex">
-        <Aside />
-      </div>
+      {/* ROW PRINCIPALE */}
+      <div className="row g-0 min-vh-100">
 
-      {/* COLONNA PRINCIPALE */}
-      <div className="d-flex flex-column flex-grow-1">
-
-        {/* TOPBAR DESKTOP (fissa in alto) */}
-        <div className="d-none d-md-block">
-          <Topbar />
+        {/* ASIDE - solo desktop */}
+        <div className="col-md-3 col-lg-2 d-none d-md-block bg-black">
+          <Aside />
         </div>
 
-        {/* TOPBAR MOBILE */}
-        <div className="d-md-none">
-          <MobileTopbar />
-        </div>
+        {/* CONTENUTO */}
+        <div className="col-12 col-md-9 col-lg-10 d-flex flex-column p-0">
 
-        {/* CONTENUTO SCORRIBILE */}
-        <main
-          className="flex-grow-1 overflow-auto p-3"
-          style={{
-            paddingTop: "70px",     // spazio per topbar desktop
-            paddingBottom: "90px",  // spazio per mini player mobile
-          }}
-        >
-          <PlaylistSection />
-          <DeezerSection />
-        </main>
+          {/* TOPBAR DESKTOP */}
+          <div className="d-none d-md-block">
+            <Topbar />
+          </div>
 
-        {/* FOOTER */}
-        <Footer />
+          {/* TOPBAR MOBILE */}
+          <div className="d-block d-md-none mb-4">
+            <MobileTopbar />
+          </div>
 
-        {/* MINI PLAYER SOLO MOBILE */}
-        <div className="d-md-none">
-          <MiniPlayer />
+          {/* CONTENUTO SCORREVOLE */}
+          <main className="flex-grow-1 px-3">
+            <PlaylistSection />
+            <RadioSection />
+            <DeezerSection />
+            <ExploreSection />
+          </main>
+
+          <div className='mt-3'>
+          {/* FOOTER SEMPRE ALLINEATO ALL’ASIDE */}
+          <Footer />
+          </div>
         </div>
 
       </div>
+
+      {/* MINI PLAYER MOBILE */}
+      <div className="d-block d-md-none">
+        <MiniPlayer />
+      </div>
+
     </div>
   );
 }

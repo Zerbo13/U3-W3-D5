@@ -15,7 +15,7 @@ export default function MobileTopbar() {
         </button>
 
         {/* LOGO */}
-        <span style={{ fontSize: "1.2rem", fontWeight: "600" }}> Music</span>
+        <img src="../public/assets/logos/music.svg" alt="logo" />
 
         {/* LINK ACCEDI */}
         <button className="btn text-danger fw-semibold">Accedi</button>
@@ -32,12 +32,26 @@ export default function MobileTopbar() {
           <Offcanvas.Title>Menu</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
-          <ul className="list-unstyled">
-            <li className="mb-3">Home</li>
-            <li className="mb-3">Novità</li>
-            <li className="mb-3">Radio</li>
-            <li className="mb-3">Playlist</li>
-          </ul>
+          <input type="text" placeholder="🔍 Cerca" className="form-control form-control-sm" style={{width:"150px"}} />
+
+
+          {/*ICON  */}
+      <ul className="list-unstyled mt-3">
+  <li className="d-flex align-items-center mb-1 gap-2">
+    <i className="bi bi-house fs-5"></i>
+    <span>Home</span>
+  </li>
+
+  <li className="d-flex align-items-center mb-1 gap-2">
+    <i className="bi bi-grid fs-5"></i>
+    <span>Novità</span>
+  </li>
+
+  <li className="d-flex align-items-center mb-1 gap-2">
+    <i className="bi bi-broadcast fs-5"></i>
+    <span>Radio</span>
+  </li>
+</ul>
         </Offcanvas.Body>
       </Offcanvas>
     </>

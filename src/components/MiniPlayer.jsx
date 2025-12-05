@@ -12,13 +12,15 @@ export default function MiniPlayer() {
         zIndex: 15,
       }}
     >
-      <div>🎵 Song</div>
-
-      <div className="d-flex align-items-center gap-2">
-        <button className="btn btn-light btn-sm">⏮</button>
-        <button className="btn btn-light btn-sm">⏯</button>
-        <button className="btn btn-light btn-sm">⏭</button>
+      <div>
+        <img src="https://placecats.com/50/50" alt="canzone foto" className="rounded-2" />
       </div>
+
+        <div class="d-flex align-items-center gap-3">
+  <i class="bi bi-skip-backward-fill fs-6"></i>
+  <i class="bi bi-play-fill fs-2"></i>
+  <i class="bi bi-skip-forward-fill fs-6"></i>
+</div>
     </div>
   );
 }
