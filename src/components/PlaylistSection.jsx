@@ -1,7 +1,7 @@
 export default function PlaylistSection() {
   return (
     <div className="mb-5">
-      <h2 className="text-white mb-4 mt-0">Novità</h2>
+      <h2 className="text-white mb-2 mt-3">Novità</h2>
       <hr />
 
       <div className="row g-4 px-3">
